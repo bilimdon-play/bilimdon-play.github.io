@@ -70,7 +70,7 @@ nav a.dl{background:var(--sun);color:var(--ink)}
       <h1>Bilim — o‘yin orqali.<br><span>Bilimdon</span> bilan!</h1>
       <p class="lead">8–14 yoshli bolalar uchun bepul o‘yin: krossvordlar, topishmoqlar, maqollar, mantiqiy savollar, qiziq faktlar hamda xotira, diqqat, hisob va imloni rivojlantiruvchi aqlli o‘yinlar. O‘zbek tilida, reklamasiz, internetsiz ishlaydi.</p>
       <div class="cta">
-        <a class="btn b1" href="Bilimdon.apk" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>Android uchun yuklab olish</a>
+        <a class="btn b1" href="https://github.com/bilimdon-play/bilimdon-play.github.io/releases/latest/download/Bilimdon.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>Android uchun yuklab olish</a>
         <a class="btn b2" href="oyin.html"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Brauzerda o‘ynash</a>
       </div>
       <p class="meta">8.0 versiya · o‘yinlar ilova ichidan yangilanadi · Android 5.0+ · bepul</p>
@@ -151,7 +151,7 @@ nav a.dl{background:var(--sun);color:var(--ink)}
 <section class="dlband" id="yuklash"><div class="wrap">
   <div><h2>Bilimdon’ni telefoningizga yuklab oling</h2><p>Bitta kichik fayl. O‘rnatilgandan keyin internet kerak emas.</p></div>
   <div class="row">
-    <a class="btn" href="Bilimdon.apk" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>Bilimdon.apk</a>
+    <a class="btn" href="https://github.com/bilimdon-play/bilimdon-play.github.io/releases/latest/download/Bilimdon.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>Bilimdon.apk</a>
     <a class="btn o" href="oyin.html">Brauzerda o‘ynash</a>
   </div>
 </div></section>
@@ -204,8 +204,23 @@ footer p{margin:0;opacity:.8;font-size:15px}
 </style>
 <footer id="aloqa"><div class="wrap">
   <a class="logo" href="#" style="flex:none;text-decoration:none;font-weight:800;font-size:22px;display:flex;gap:10px;align-items:center"><svg viewBox="0 0 36 36" width="32" height="32" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#fff"/><rect x="4" y="14" width="9" height="9" rx="2" fill="#2f5bd3"/><rect x="13.5" y="14" width="9" height="9" rx="2" fill="#ffc93c"/><rect x="23" y="14" width="9" height="9" rx="2" fill="#2f5bd3"/><rect x="13.5" y="4.5" width="9" height="9" rx="2" fill="#2f5bd3"/><rect x="13.5" y="23.5" width="9" height="9" rx="2" fill="#ff6b5b"/></svg>Bilimdon</a>
-  <p>© 2026 R.E.Komilov. Barcha huquqlar himoyalangan.<br>Sayt muallifi: R.E.Komilov · tel: <a href="tel:+998934777111" style="color:#fff;white-space:nowrap">+998 (93) 477-71-11</a> · Bilimdon 8-versiya</p>
+  <p>© 2026 R.E.Komilov. Barcha huquqlar himoyalangan.<br>Sayt muallifi: R.E.Komilov · tel: <a href="tel:+998934777111" style="color:#fff;white-space:nowrap">+998 (93) 477-71-11</a> · Bilimdon 8-versiya<br><span id="dlcount" style="display:none">📥 Ilova <b id="dln">0</b> marta yuklab olingan</span></p>
 </div></footer>
 
+<script>
+// Yuklab olishlar soni: GitHub Releases'dagi Bilimdon.apk yuklab olinishlari yig'indisi
+(function(){
+  fetch('https://api.github.com/repos/bilimdon-play/bilimdon-play.github.io/releases?per_page=100')
+    .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+    .then(function(list){
+      var n = 0;
+      list.forEach(function(rel){ (rel.assets||[]).forEach(function(a){ if(/\.apk$/i.test(a.name)) n += a.download_count; }); });
+      if (!list.length) return;
+      document.getElementById('dln').textContent = n.toLocaleString('ru-RU');
+      document.getElementById('dlcount').style.display = '';
+    })
+    .catch(function(){});
+})();
+</script>
 </body>
 </html>
